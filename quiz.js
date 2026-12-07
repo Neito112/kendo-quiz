@@ -565,8 +565,10 @@ function finishExam(auto) {
   const qs = session.questions;
   const details = qs.map((q, i) => {
     const chosen = session.answers[i];
+    const correctOpt = q.opts.find(o => o.correct);
     return { q: q.src, chosen, correct: chosen !== null && q.opts[chosen].correct,
-      chosenText: chosen !== null ? q.opts[chosen].text : null };
+      chosenText: chosen !== null ? q.opts[chosen].text : null,
+      correctLetter: 'ABCD'[q.opts.indexOf(correctOpt)], correctText: correctOpt.text };
   });
   const score = details.filter(d => d.correct).length;
   const usedSec = Math.round((Date.now() - session.startedAt) / 1000);
@@ -716,11 +718,10 @@ function renderReview() {
   list.innerHTML = '';
   r.details.forEach((d, i) => {
     const q = d.q;
-    const correctIdx = q.answer;
     const div = document.createElement('div');
     div.className = 'review-q';
     let html = '<h4>Câu ' + (i + 1) + '. ' + esc(q.q) + '</h4>';
-    html += '<div class="ans">Đáp án đúng: <span class="ok">' + 'ABCD'[correctIdx] + ') ' + esc(q.options[correctIdx]) + '</span></div>';
+    html += '<div class="ans">Đáp án đúng: <span class="ok">' + d.correctLetter + ') ' + esc(d.correctText) + '</span></div>';
     if (d.chosen === null) {
       html += '<div class="ans">Bạn chưa trả lời câu này.</div>';
     } else if (d.correct) {
