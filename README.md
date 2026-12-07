@@ -23,7 +23,8 @@ Mở `index.html` bằng trình duyệt (hoặc `python3 -m http.server` trong t
 - **Dan**: KHÔNG thi trực tiếp bằng 1 đề như kyu. Lên dan bằng
   **ĐIỂM TÍCH LŨY + THI ĐỊNH KÌ HÀNG TUẦN**:
   - Điểm: đỗ đề Sơ cấp +10 · Trung cấp +20 · Cao cấp +30;
-    mỗi câu đúng trong Luyện tập +1; xem lại câu sai không bị trừ.
+    mỗi câu đúng trong Luyện tập +1 (chỉ lần đầu đúng); trả lời đúng lặp lại
+    không cộng điểm nhưng tính vào huy hiệu Rèn Luyện; xem lại câu sai không bị trừ.
     Điểm lưu localStorage, hiện trên đầu trang + màn Hồ sơ.
   - Ngưỡng điểm để đăng ký thi dan (cần giữ cấp dưới):
     1 Dan 100 · 2 Dan 200 · 3 Dan 350 · 4 Dan 500 · 5 Dan 700.
@@ -73,9 +74,10 @@ Mở `index.html` bằng trình duyệt (hoặc `python3 -m http.server` trong t
 - **Điểm KHÔNG bị trừ khi tiêu** — chỉ làm ngưỡng đăng ký thi dan.
 - **Đề dan tuần**: 8 câu cấp dan đó + 2 câu cấp dưới.
 - **Đề kyu**: toàn bộ câu cấp đó + lấp đủ từ các cấp dưới.
-- **Luyện tập +1 điểm/câu đúng, không giới hạn số lần** — có thể "cày" điểm bằng
-  luyện tập lặp lại (đúng như bank viết). Nếu Tiến muốn chặn cày điểm thì giới hạn
-  mỗi câu chỉ +1 lần đầu đúng.
+- **Luyện tập +1 điểm/câu đúng, CHỈ LẦN ĐẦU ĐÚNG** (Tiến chốt 07/12 22:47) — trả lời
+  đúng lặp lại không cộng điểm. Luyện tập nhiều vẫn có thành tích: **huy hiệu Rèn Luyện 稽**
+  theo tổng câu đúng luyện tập tích lũy (tính cả trả lời lặp): Lv1 **Mài Kiếm 磨剣** (10 câu),
+  Lv2 **Rèn Thép 鍛錬** (50 câu), Lv3 **Bách Luyện 百錬** (100 câu).
 - **Shogo streaks**: 2 bộ đếm riêng — `advStreak90` (chuỗi đề Cao cấp ≥ 90%) và
   `advStreak95` (chuỗi ≥ 95%); đề Cao cấp đỗ dưới ngưỡng hoặc trượt thì reset bộ đếm
   tương ứng về 0; đề Sơ/Trung không làm đứt chuỗi Cao cấp.

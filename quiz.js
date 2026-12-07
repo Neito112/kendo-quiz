@@ -67,7 +67,8 @@ function loadProgress() {
   const d = { lastName: '', passed: {}, points: 0,
     diffPass: { easy: 0, medium: 0, hard: 0 },
     advStreak90: 0, advStreak95: 0, shogo: {},
-    shinStreak: 0, shinBest: 0, danFail: null };
+    shinStreak: 0, shinBest: 0, danFail: null,
+    practiceAwarded: {}, practiceCorrect: 0 };
   try {
     const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
     const p = Object.assign(d, raw);
@@ -147,6 +148,13 @@ function shinsaLevel() {
   if (n >= 11) return 3;
   if (n >= 6) return 2;
   if (n >= 3) return 1;
+  return 0;
+}
+function keikoLevel() {
+  const n = progress.practiceCorrect || 0;
+  if (n >= 100) return 3;
+  if (n >= 50) return 2;
+  if (n >= 10) return 1;
   return 0;
 }
 function checkShogo() {
@@ -295,7 +303,7 @@ function renderHome() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'chapter-card';
-    b.innerHTML = '<div class="ch-n">CHƯƠNG ' + ch.n + '</div><div class="ch-t">' + esc(ch.title) + '</div><div class="ch-c">' + n + ' câu · không tính giờ · câu đúng +1 điểm</div>';
+    b.innerHTML = '<div class="ch-n">CHƯƠNG ' + ch.n + '</div><div class="ch-t">' + esc(ch.title) + '</div><div class="ch-c">' + n + ' câu · không tính giờ · câu đúng +1 điểm (lần đầu)</div>';
     b.addEventListener('click', () => openIntro(null, ch.n));
     cg.appendChild(b);
   });
@@ -323,11 +331,12 @@ function renderProfile() {
     return '<span class="chip' + (p ? ' got' : '') + '">' + lv.kanji + ' ' + lv.name + (p ? ' ✓' : '') + '</span>';
   }).join(' ');
   // huy hiệu
-  const kl = kenshiLevel(), sl = shinLevel(), shl = shinsaLevel();
+  const kl = kenshiLevel(), sl = shinLevel(), shl = shinsaLevel(), kkl = keikoLevel();
   $('profile-badges').innerHTML =
     badgeRow('Huy hiệu Kiếm 剣', kl, ['Chưa đỗ đề độ khó nào', 'Lv1 — đã đỗ đề Sơ cấp', 'Lv2 — đã đỗ đề Trung cấp', 'Lv3 — đã đỗ đề Cao cấp']) +
     badgeRow('Huy hiệu Tâm 心', sl, ['Chưa đạt — cần 10 câu đúng liên tiếp ở Luyện tập', 'Lv1 — 10 câu đúng liên tiếp (tốt nhất: ' + progress.shinBest + ')', 'Lv2 — 20 câu đúng liên tiếp (tốt nhất: ' + progress.shinBest + ')', 'Lv3 — 30 câu đúng liên tiếp (tốt nhất: ' + progress.shinBest + ')']) +
-    badgeRow('Huy hiệu Thăng cấp 審', shl, ['Chưa đạt — cần đỗ 3 cấp', 'Lv1 — đã đỗ 3 cấp', 'Lv2 — đã đỗ 6 cấp', 'Lv3 — đã đỗ cả 11 cấp']);
+    badgeRow('Huy hiệu Thăng cấp 審', shl, ['Chưa đạt — cần đỗ 3 cấp', 'Lv1 — đã đỗ 3 cấp', 'Lv2 — đã đỗ 6 cấp', 'Lv3 — đã đỗ cả 11 cấp']) +
+    badgeRow('Huy hiệu Rèn Luyện 稽', kkl, ['Chưa đạt — cần 10 câu đúng ở Luyện tập', 'Lv1 — Mài Kiếm 磨剣 · 10 câu đúng (đang có ' + (progress.practiceCorrect || 0) + ')', 'Lv2 — Rèn Thép 鍛錬 · 50 câu đúng (đang có ' + (progress.practiceCorrect || 0) + ')', 'Lv3 — Bách Luyện 百錬 · 100 câu đúng (đang có ' + (progress.practiceCorrect || 0) + ')']);
   // shogo
   const sg = progress.shogo;
   $('profile-shogo').innerHTML =
@@ -339,7 +348,8 @@ function renderProfile() {
   $('profile-stats').innerHTML =
     'Đề Sơ cấp đã đỗ: ' + (progress.diffPass.easy || 0) + ' · Trung cấp: ' + (progress.diffPass.medium || 0) + ' · Cao cấp: ' + (progress.diffPass.hard || 0) +
     '<br>Chuỗi đúng liên tiếp ở Luyện tập: hiện tại ' + (progress.shinStreak || 0) + ' · tốt nhất ' + (progress.shinBest || 0) +
-    '<br>Chuỗi đề Cao cấp ≥90%: ' + (progress.advStreak90 || 0) + ' · ≥95%: ' + (progress.advStreak95 || 0);
+    '<br>Chuỗi đề Cao cấp ≥90%: ' + (progress.advStreak90 || 0) + ' · ≥95%: ' + (progress.advStreak95 || 0) +
+    '<br>Câu đúng ở Luyện tập (tích lũy, tính cả trả lời lặp): ' + (progress.practiceCorrect || 0);
 }
 function badgeRow(name, lv, texts) {
   return '<div class="badge-row"><b>' + name + '</b> — ' + (lv > 0 ? 'Lv' + lv + ' ✓' : 'chưa đạt') + '<br><span class="muted">' + texts[lv] + '</span></div>';
@@ -385,7 +395,7 @@ function openIntro(levelId, chapterN, diffId) {
     rules = [
       'Không tính giờ — cứ từ từ.',
       'Trả lời xong 1 câu hiện ngay đáp án đúng + giải thích để ôn.',
-      'Mỗi câu đúng +1 điểm tích lũy; chuỗi đúng liên tiếp tính vào Huy hiệu Tâm. Trả lời sai không bị trừ điểm.',
+      'Mỗi câu chỉ +1 điểm lần đầu trả lời đúng; trả lời đúng lặp lại không cộng điểm nhưng vẫn tính vào huy hiệu Rèn Luyện. Chuỗi đúng liên tiếp tính vào Huy hiệu Tâm. Trả lời sai không bị trừ điểm.',
       'Tối đa 10 câu mỗi lượt. Điểm luyện tập không tính vào thang cấp.',
     ];
   }
@@ -499,7 +509,8 @@ function renderQuestion() {
     const chosen = q.opts[session.answers[session.idx]];
     fb.classList.remove('hidden', 'bad');
     if (!chosen.correct) fb.classList.add('bad');
-    fb.innerHTML = '<b>' + (chosen.correct ? 'Đúng rồi! +1 điểm.' : 'Sai rồi — đáp án đúng là ' + 'ABCD'[q.opts.findIndex(o => o.correct)] + '.') + '</b><br>' +
+    const awarded = session.pointAwardedIdx && session.pointAwardedIdx[session.idx];
+    fb.innerHTML = '<b>' + (chosen.correct ? (awarded ? 'Đúng rồi! +1 điểm.' : 'Đúng rồi! Câu này đã tính điểm rồi — vẫn cộng vào huy hiệu Rèn Luyện.') : 'Sai rồi — đáp án đúng là ' + 'ABCD'[q.opts.findIndex(o => o.correct)] + '.') + '</b><br>' +
       esc(q.src.explain) +
       '<div class="src">Nguồn: ' + esc(sourceLabel(q.src.source)) + ' · Ôn lại: <a href="' + chapterLink(q.src.chapter) + '" target="_blank" rel="noopener">Chương ' + q.src.chapter + ' — ' + esc(chapterOf(q.src.chapter).title) + '</a></div>';
   } else {
@@ -516,10 +527,17 @@ function chooseOption(i) {
   if (session.mode === 'practice' && session.answers[session.idx] !== null) return;
   session.answers[session.idx] = i;
   if (session.mode === 'practice') {
-    const correct = session.questions[session.idx].opts[i].correct;
+    const q = session.questions[session.idx];
+    const correct = q.opts[i].correct;
     if (correct) {
-      progress.points = (progress.points || 0) + 1;
-      session.practicePoints = (session.practicePoints || 0) + 1;
+      progress.practiceCorrect = (progress.practiceCorrect || 0) + 1;
+      if (!progress.practiceAwarded[q.src.id]) {
+        progress.practiceAwarded[q.src.id] = true;
+        progress.points = (progress.points || 0) + 1;
+        session.practicePoints = (session.practicePoints || 0) + 1;
+        session.pointAwardedIdx = session.pointAwardedIdx || {};
+        session.pointAwardedIdx[session.idx] = true;
+      }
       progress.shinStreak = (progress.shinStreak || 0) + 1;
       progress.shinBest = Math.max(progress.shinBest || 0, progress.shinStreak);
     } else {
@@ -547,7 +565,8 @@ function finishExam(auto) {
   const qs = session.questions;
   const details = qs.map((q, i) => {
     const chosen = session.answers[i];
-    return { q: q.src, chosen, correct: chosen !== null && q.opts[chosen].correct };
+    return { q: q.src, chosen, correct: chosen !== null && q.opts[chosen].correct,
+      chosenText: chosen !== null ? q.opts[chosen].text : null };
   });
   const score = details.filter(d => d.correct).length;
   const usedSec = Math.round((Date.now() - session.startedAt) / 1000);
@@ -705,9 +724,9 @@ function renderReview() {
     if (d.chosen === null) {
       html += '<div class="ans">Bạn chưa trả lời câu này.</div>';
     } else if (d.correct) {
-      html += '<div class="ans">Bạn chọn: <span class="ok">' + 'ABCD'[d.chosen] + ') ' + esc(q.options[d.chosen]) + ' — đúng.</span></div>';
+      html += '<div class="ans">Bạn chọn: <span class="ok">' + 'ABCD'[d.chosen] + ') ' + esc(d.chosenText) + ' — đúng.</span></div>';
     } else {
-      html += '<div class="ans">Bạn chọn: <span class="no">' + 'ABCD'[d.chosen] + ') ' + esc(q.options[d.chosen]) + ' — sai.</span></div>';
+      html += '<div class="ans">Bạn chọn: <span class="no">' + 'ABCD'[d.chosen] + ') ' + esc(d.chosenText) + ' — sai.</span></div>';
     }
     html += '<div class="explain">' + esc(q.explain) + '</div>';
     html += '<div class="src">Nguồn: ' + esc(sourceLabel(q.source)) + ' · Ôn lại: <a href="' + chapterLink(q.chapter) + '" target="_blank" rel="noopener">Chương ' + q.chapter + ' — ' + esc(chapterOf(q.chapter).title) + '</a></div>';
