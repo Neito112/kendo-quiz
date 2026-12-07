@@ -1,12 +1,14 @@
 /* KENDO QUIZ — Thi thăng cấp kendo như thật
-   Vanilla CSS, không dependency. Tông: võ đường gỗ + giấy thi + dấu đỏ. */
+   Vanilla CSS, không dependency. Tông: võ đường gỗ + giấy thi + dấu đỏ.
+   Tỉ lệ chỉnh 07/12 22:59 (Tiến: bản cũ sáng quá): nền gỗ SẪM hơn, chàm navy hiện diện mạnh,
+   giấy chỉ dùng cho thẻ nội dung — không để nền sáng chiếm đa số. */
 :root {
   --ink: #2b2620;
   --ink-soft: #5c5347;
   --paper: #fffdf6;
   --paper-line: #e3d9c2;
-  --wood: #e9dcc0;
-  --wood-dark: #c9b48a;
+  --wood: #b99c66;
+  --wood-dark: #9c7f4e;
   --navy: #1f3a5f;
   --red: #c0392b;
   --red-bright: #d9381e;
@@ -22,7 +24,7 @@ body {
   font-family: var(--sans);
   color: var(--ink);
   background: var(--wood);
-  background-image: linear-gradient(180deg, #efe4c8 0%, #e2d2ae 100%);
+  background-image: linear-gradient(180deg, #c8ab72 0%, #a9884e 100%);
   min-height: 100vh;
 }
 button { font-family: inherit; cursor: pointer; }
@@ -35,8 +37,8 @@ input { font-family: inherit; }
   display: flex; align-items: center; justify-content: space-between;
   padding: 14px 0 6px; gap: 12px;
 }
-.brand { font-family: var(--serif); font-weight: 700; font-size: 20px; letter-spacing: .04em; }
-.brand small { display: block; font-size: 12px; color: var(--ink-soft); letter-spacing: .14em; font-weight: 400; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 20px; letter-spacing: .04em; color: var(--navy); }
+.brand small { display: block; font-size: 12px; color: #3a3128; letter-spacing: .14em; font-weight: 400; }
 .linklike { background: none; border: none; color: var(--navy); text-decoration: underline; font-size: 14px; padding: 6px; }
 .screen { animation: fadein .25s ease; }
 @keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
