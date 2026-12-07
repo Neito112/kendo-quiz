@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thi Thăng Cấp Kendo — 剣道昇級試験</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">剣道昇級試験<small>THI THĂNG CẤP KENDO — MINI GAME TRẮC NGHIỆM</small></div>
+    <div class="top-actions">
+      <span class="points-badge" id="points-badge">★ 0 điểm</span>
+      <button class="btn small" id="btn-profile-top" type="button">Hồ sơ</button>
+      <button class="linklike" id="btn-home-top" type="button">Về thang cấp</button>
+    </div>
+  </header>
+
+  <!-- ============ MÀN CHỌN CẤP ============ -->
+  <section id="screen-home" class="screen">
+    <div class="hero">
+      <div class="hero-shade"></div>
+      <img class="hero-kendoka" src="assets/kendoka-chudan.png" alt="Kiếm sĩ chudan">
+      <div class="hero-text">
+        <h1>剣道昇級試験<br>Thi thăng cấp Kendo</h1>
+        <p>Leo từ 6 Kyu lên 5 Dan — đề thi viết lấy từ đề thi thăng cấp thật của các liên đoàn kendo. Đỗ cấp dưới mới mở cấp trên.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <h3>LƯU Ý TRUNG THỰC VỀ ĐỀ THI THẬT</h3>
+      <ul>
+        <li><b>Đề thi dan thật là TỰ LUẬN (essay), không phải trắc nghiệm:</b> thí sinh viết vài câu đến 300 từ bằng lời của mình; 1–3 Dan trả lời 3–5 câu, 4–5 Dan viết luận đầy đủ; bài nộp trước hạn, chấm theo mức hiểu biết tương xứng cấp thi. Game chuyển mỗi câu tự luận thật thành trắc nghiệm “chọn ý đúng nhất” + giữ nguyên câu hỏi gốc (ghi nguồn [CKF/AUSKF/...]).</li>
+        <li><b>Cấp kyu hầu hết các liên đoàn KHÔNG có thi viết</b> — chỉ thi thực hành. Phần thi kyu trong game là “dạng bài thi kyu”: kiến thức nền tảng theo chủ đề của đề 1 Kyu thật (kirikaeshi, bộ phận shinai, động tác cơ bản) + nội dung sách hướng dẫn.</li>
+      </ul>
+    </div>
+
+    <div class="weekly closed" id="weekly-box"></div>
+
+    <h2 class="section-title">Đề thi theo độ khó — tích điểm</h2>
+    <p class="section-sub">Đỗ đề Sơ cấp +10 điểm · Trung cấp +20 · Cao cấp +30. Câu đúng ở Luyện tập +1 điểm. Điểm dùng để đăng ký thi dan (1 Dan: 100 · 2 Dan: 200 · 3 Dan: 350 · 4 Dan: 500 · 5 Dan: 700) — điểm không bị trừ khi dùng.</p>
+    <div class="ladder" id="diff-grid"></div>
+
+    <h2 class="section-title">Thang thăng cấp</h2>
+    <p class="section-sub">Kyu: thi bất cứ lúc nào, đỗ ≥ 70% mở cấp trên. Dan: tích đủ điểm + thi vào Chủ nhật hàng tuần — trượt đợi kì sau.</p>
+    <div class="ladder" id="ladder"></div>
+
+    <h2 class="section-title">Luyện tập — không tính giờ</h2>
+    <p class="section-sub">Chọn 1 chương trong sách hướng dẫn để ôn. Trả lời xong hiện ngay đáp án + giải thích.</p>
+    <div class="chapter-grid" id="chapter-grid"></div>
+
+    <footer class="foot">
+      Nguồn câu hỏi: đề thi viết thật — CKF (Canadian Kendo Federation), AUSKF (Australian Kendo Federation), AJKF (qua Kendostar/BUSHIZO), Kaminarikan (Lithuania) + kiến thức nền tảng từ sách hướng dẫn kĩ thuật kendo.
+      Đây là game luyện tập, không phải kỳ thi chính thức của bất kỳ liên đoàn nào.
+    </footer>
+  </section>
+
+  <!-- ============ HỒ SƠ ============ -->
+  <section id="screen-profile" class="screen hidden">
+    <h2 class="section-title">Hồ sơ — 履歴</h2>
+    <div class="paper">
+      <div class="score-big" id="profile-points">0 điểm</div>
+      <p class="score-sub">Điểm tích lũy (đỗ đề độ khó + câu đúng luyện tập)</p>
+      <div id="profile-next-dan" style="line-height:1.7"></div>
+      <h3 class="profile-h">Cấp đã đỗ</h3>
+      <div class="review-chips" id="profile-ranks" style="justify-content:flex-start"></div>
+      <h3 class="profile-h">Huy hiệu</h3>
+      <div id="profile-badges"></div>
+      <h3 class="profile-h">Danh hiệu cao cấp Shogo</h3>
+      <div id="profile-shogo"></div>
+      <h3 class="profile-h">Thống kê</h3>
+      <div id="profile-stats" style="line-height:1.8"></div>
+      <div class="result-actions" style="justify-content:flex-start">
+        <button class="btn" id="btn-profile-home" type="button">Về thang cấp</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MÀN VÀO PHÒNG THI ============ -->
+  <section id="screen-intro" class="screen hidden">
+    <div class="paper">
+      <div class="paper-head"><h2 id="intro-title">Đề thi thăng cấp</h2><span class="who" id="intro-kind"></span></div>
+      <div class="intro-grid">
+        <div>
+          <ul class="rules" id="intro-rules"></ul>
+          <div class="field">
+            <label for="input-name">Tên thí sinh (ghi trên chứng nhận nếu đỗ)</label>
+            <input id="input-name" type="text" maxlength="40" placeholder="Ví dụ: Trần Văn Tiến" autocomplete="off">
+          </div>
+          <button class="btn red big" id="btn-start-exam" type="button">Vào phòng thi</button>
+          <button class="btn ghost" id="btn-intro-back" type="button">Quay lại</button>
+        </div>
+        <figure class="intro-fig">
+          <img src="assets/kendoka-back.png" alt="Kiếm sĩ cúi chào">
+          <figcaption>礼 — Cúi chào trước khi vào phòng thi.<br>Kendo bắt đầu bằng lễ, kết thúc bằng lễ.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PHÒNG THI ============ -->
+  <section id="screen-exam" class="screen hidden">
+    <div class="paper">
+      <div class="paper-head">
+        <h2 id="exam-title">Đề thi</h2>
+        <span class="who" id="exam-who"></span>
+        <span class="timer" id="exam-timer">10:00</span>
+      </div>
+      <div class="palette" id="palette"></div>
+      <div class="q-count" id="q-count"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback hidden" id="feedback"></div>
+      <div class="exam-nav">
+        <button class="btn ghost small" id="btn-prev" type="button">← Câu trước</button>
+        <button class="btn ghost small" id="btn-next" type="button">Câu sau →</button>
+        <span class="spacer"></span>
+        <button class="btn red" id="btn-submit" type="button">Nộp bài</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KẾT QUẢ ============ -->
+  <section id="screen-result" class="screen hidden">
+    <div class="paper result">
+      <div class="stamp" id="result-stamp">合格</div>
+      <div class="score-big" id="result-score">7/10</div>
+      <p class="score-sub" id="result-sub"></p>
+      <p id="result-msg" style="line-height:1.7"></p>
+      <div id="cert-wrap"></div>
+      <div class="result-actions">
+        <button class="btn" id="btn-review" type="button">Xem lại từng câu</button>
+        <button class="btn ghost" id="btn-retry" type="button">Thi lại cấp này</button>
+        <button class="btn ghost" id="btn-result-home" type="button">Về thang cấp</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ XEM LẠI ============ -->
+  <section id="screen-review" class="screen hidden">
+    <h2 class="section-title" id="review-title">Xem lại từng câu</h2>
+    <p class="section-sub">Đáp án đúng + giải thích + nguồn. Câu nào sai thì ôn lại chương sách ghi bên dưới.</p>
+    <div id="review-list"></div>
+    <div class="result-actions">
+      <button class="btn ghost" id="btn-review-back" type="button">Quay lại kết quả</button>
+      <button class="btn ghost" id="btn-review-home" type="button">Về thang cấp</button>
+    </div>
+  </section>
+</div>
+
+<!-- modal xác nhận nộp -->
+<div class="modal-back hidden" id="modal">
+  <div class="modal">
+    <h3>Nộp bài?</h3>
+    <p id="modal-text"></p>
+    <div class="row">
+      <button class="btn ghost" id="modal-cancel" type="button">Thi tiếp</button>
+      <button class="btn red" id="modal-ok" type="button">Nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<script src="quiz.js"></script>
+</body>
+</html>
